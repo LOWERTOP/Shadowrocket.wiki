@@ -14,7 +14,7 @@
 
 > [!TIP]
 > 
-> **[懒人配置](https://lowertop.github.io/Shadowrocket/lazy_group.conf)**，发布于 [官方群组](https://t.me/ShadowrocketApp)，是专为 **懒人** 打造的开箱即用的配置文件，它对每条命令都进行了详细的注释说明，内置了几乎完整的使用手册，适合几乎任何阶段的用户使用，是除默认配置外首推的配置文件。本仓将同步保持更新，[Johnshall 仓库](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) 的版本也以本仓文件为基础保持同步，用户亦可 [访问官方群组](https://t.me/ShadowrocketApp) 使用离线版本
+> **[懒人配置](https://lowertop.github.io/Shadowrocket/lazy_group.conf)**，发布于 [官方群组](https://t.me/ShadowrocketApp)，是专为 **懒人** 打造的开箱即用的配置文件，它对每条命令都进行了详细的注释说明，内置了几乎完整的使用手册，适合几乎任何阶段的用户使用，是除默认配置外首推的配置文件。本仓将同步保持更新，[Johnshall 仓库](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) 的版本也以本仓文件为基础保持同步，但更推荐 [访问官方群组](https://t.me/ShadowrocketApp) 使用离线版本
 > 
 > ```ruby
 > https://lowertop.github.io/Shadowrocket/lazy_group.conf
@@ -1461,6 +1461,10 @@
 
 请使用相应内容直接替换代码中的大括号及其内容
 
+> Shadowrocket 支持 `X-callback-urls`，允许其他应用程序在 Shadowrocket 中触发某些操作
+> 
+> 支持添加 `autoclose=true` 查询值，可在动作触发后退出 Shadowrocket
+
 > `启动 VPN 隧道` 
 > ```ruby
 > shadowrocket://connect
@@ -1479,6 +1483,10 @@
 > ```ruby
 > shadowrocket://toggle
 > ```
+>  `连通性测试` 
+> ```ruby
+> shadowrocket://connectivity-test
+> ```
 >  `使用特定节点` 
 > ```ruby
 > shadowrocket://select?s={节点名称}
@@ -1486,6 +1494,10 @@
 >  `添加 订阅/节点` 
 > ```ruby
 > shadowrocket://add/{url}
+> ```
+>  `更新 订阅` 
+> ```ruby
+> shadowrocket://update-subs
 > ```
 >  `安装/使用 配置` 
 > ```ruby
