@@ -10,7 +10,7 @@
 
 > [!TIP]
 > 
-> **[懒人配置](https://lowertop.github.io/Shadowrocket/lazy_group.conf)** 作者匿名，发布于 [官方群组](https://t.me/ShadowrocketApp)，是专为 **懒人** 打造的开箱即用的配置文件，它对每条命令都进行了详细的注释说明，内置了几乎完整的使用手册，适合几乎任何阶段的用户使用，是除默认配置外首推的配置文件。本仓与官方群组发布的版本保持同步更新，[Johnshall](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) 的版本也与本仓配置保持同步。对于新手用户而言更推荐 [访问官方群组](https://t.me/ShadowrocketApp) 使用离线版本
+> **[懒人配置](https://lowertop.github.io/Shadowrocket/lazy_group.conf)** 作者匿名，发布于 [官方群组](https://t.me/ShadowrocketApp)，是专为 **懒人** 打造的开箱即用的配置文件，它内置了近乎完整的使用手册，对每条命令都进行了详细的注释说明，适合几乎任何阶段的用户使用，是除默认配置外首推的配置文件。本仓与官方群组发布的版本保持同步更新，[Johnshall](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) 的版本也与本仓配置保持同步。对于新手用户而言更推荐 [访问官方群组](https://t.me/ShadowrocketApp) 使用离线版本
 > 
 > ```ruby
 > https://lowertop.github.io/Shadowrocket/lazy_group.conf
@@ -504,7 +504,7 @@
 > 
 > **备用DNS（fallback-dns-server）**：当覆写 DNS 查询失败或查询时间超过2秒，Shadowrocket 会自动回退备用 DNS。如需指定多个 DNS，可用逗号分隔。`system` 表示回退到系统 DNS，清空备用 DNS 等于将其设置为 `system`
 > 
-> **启用IPv6支持（ipv6）**：`false` 表示不启用，`true` 表示启用。即使不启用此选项，当本地网络环境支持 IPv6，并且节点域名支持 IPv6 解析，Shadowrocket 也会使用节点的 IPv6 地址进行访问。解决方法是关闭节点域名的 IPv6 解析，或者在配置文件的 `[Host]` 项目下为节点域名指定 IP 地址。在部分地区启用 IPv6 支持可能存在 [微信转圈](#微信转圈) 之类的故障
+> **启用IPv6支持（ipv6）**：`false` 表示不启用，`true` 表示启用。即使不启用此选项，当本地网络环境支持 IPv6，并且节点域名支持 IPv6 解析，Shadowrocket 也会使用节点的 IPv6 地址进行访问。解决方法是关闭节点域名的 IPv6 解析，或者在配置文件的 `[Host]` 项目下为节点域名指定 IP 地址
 > 
 > **首选IPv6（prefer-ipv6）**：优先向 IPv6 的 DNS 服务器查询 `AAAA` 记录，优先使用 `AAAA` 记录。`false` 表示不启用
 > 
@@ -540,7 +540,9 @@
 > 
 > 💡 **ipv6-only-if-no-ipv4-dns**：当设置为 `true` 时，如果设备在网络环境中仅获取到 IPv6 的 DNS 而未获取到 IPv4 的 DNS，此时软件将认为网络环境是 `IPv6 Only` 网络
 > 
-> _带💡符号的参数只能通过配置文件的纯文本模式进行设置，没有 UI 操作选项_
+> 💡 **block-quic**：QUIC协议屏蔽策略。支持使用 `all-proxy`、`all`、`always-allow`对 QUIC 传输层协议进行设置。其中 `all-proxy` 表示只对“走代理的连接”阻断 QUIC，直连连接（DIRECT）不会被干预；`all` 表示对所有连接（包括直连与代理）都屏蔽 QUIC，这会完全禁止系统中一切 UDP/443 流量；`always-allow` 表示始终允许 QUIC，不做任何屏蔽，等同于“关闭 QUIC 屏蔽”。
+> 
+> > _带💡符号的参数只能通过配置文件的纯文本模式进行设置，没有 UI 操作选项_
 
 ### [添加规则](#使用目录)
 
